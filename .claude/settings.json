@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if root=$(names=$(command -p env | LC_ALL=C command -p sed -n 's/^\\(GIT_[A-Za-z0-9_]*\\)=.*/\\1/p') || exit\nwhile IFS= read -r name; do\n    [ -z \"$name\" ] || unset \"$name\" || exit\ndone <<BLACKHOLE_GIT_ENV\n$names\nBLACKHOLE_GIT_ENV\nexec git --no-replace-objects --no-lazy-fetch rev-parse --show-toplevel 2>/dev/null) && top=$(cd -P -- \"$root\" && pwd -P) && dir=$(pwd -P) && while [ \"$dir\" != / ] && [ ! -e \"$dir/.git\" ] && [ ! -L \"$dir/.git\" ]; do dir=${dir%/*}; dir=${dir:-/}; done && { [ -e \"$dir/.git\" ] || [ -L \"$dir/.git\" ]; } && [ \"$dir\" = \"$top\" ] && local_bin=\"$top/node_modules/.bin/blackhole\" && [ -f \"$local_bin\" ] && [ -x \"$local_bin\" ]; then hook_bin=\"$local_bin\"; else hook_bin=$(unset -f blackhole; command -v blackhole) || { echo \"blackhole: hook pre-edit needs blackhole on PATH or installed in this checkout\" >&2; exit 2; }; fi; [ -s \"$hook_bin\" ] || { echo \"blackhole: hook pre-edit could not run blackhole (empty executable)\" >&2; exit 2; }; hook_status=0; { (exec \"$hook_bin\" hook pre-edit 2>&3) || hook_status=$?; } 3>&2 2>/dev/null; case \"$hook_status\" in 0|2|75) exit \"$hook_status\";; *) echo \"blackhole: hook pre-edit could not run blackhole (exit $hook_status)\" >&2; exit 2;; esac"
+          }
+        ],
+        "matcher": "^(Edit|Write|MultiEdit|NotebookEdit)$"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if root=$(names=$(command -p env | LC_ALL=C command -p sed -n 's/^\\(GIT_[A-Za-z0-9_]*\\)=.*/\\1/p') || exit\nwhile IFS= read -r name; do\n    [ -z \"$name\" ] || unset \"$name\" || exit\ndone <<BLACKHOLE_GIT_ENV\n$names\nBLACKHOLE_GIT_ENV\nexec git --no-replace-objects --no-lazy-fetch rev-parse --show-toplevel 2>/dev/null) && top=$(cd -P -- \"$root\" && pwd -P) && dir=$(pwd -P) && while [ \"$dir\" != / ] && [ ! -e \"$dir/.git\" ] && [ ! -L \"$dir/.git\" ]; do dir=${dir%/*}; dir=${dir:-/}; done && { [ -e \"$dir/.git\" ] || [ -L \"$dir/.git\" ]; } && [ \"$dir\" = \"$top\" ] && local_bin=\"$top/node_modules/.bin/blackhole\" && [ -f \"$local_bin\" ] && [ -x \"$local_bin\" ]; then hook_bin=\"$local_bin\"; else hook_bin=$(unset -f blackhole; command -v blackhole) || { echo \"blackhole: hook post-edit needs blackhole on PATH or installed in this checkout\" >&2; exit 2; }; fi; [ -s \"$hook_bin\" ] || { echo \"blackhole: hook post-edit could not run blackhole (empty executable)\" >&2; exit 2; }; hook_status=0; { (exec \"$hook_bin\" hook post-edit 2>&3) || hook_status=$?; } 3>&2 2>/dev/null; case \"$hook_status\" in 0|2|75) exit \"$hook_status\";; *) echo \"blackhole: hook post-edit could not run blackhole (exit $hook_status)\" >&2; exit 2;; esac"
+          }
+        ],
+        "matcher": "^(Edit|Write|MultiEdit|NotebookEdit)$"
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if root=$(names=$(command -p env | LC_ALL=C command -p sed -n 's/^\\(GIT_[A-Za-z0-9_]*\\)=.*/\\1/p') || exit\nwhile IFS= read -r name; do\n    [ -z \"$name\" ] || unset \"$name\" || exit\ndone <<BLACKHOLE_GIT_ENV\n$names\nBLACKHOLE_GIT_ENV\nexec git --no-replace-objects --no-lazy-fetch rev-parse --show-toplevel 2>/dev/null) && top=$(cd -P -- \"$root\" && pwd -P) && dir=$(pwd -P) && while [ \"$dir\" != / ] && [ ! -e \"$dir/.git\" ] && [ ! -L \"$dir/.git\" ]; do dir=${dir%/*}; dir=${dir:-/}; done && { [ -e \"$dir/.git\" ] || [ -L \"$dir/.git\" ]; } && [ \"$dir\" = \"$top\" ] && local_bin=\"$top/node_modules/.bin/blackhole\" && [ -f \"$local_bin\" ] && [ -x \"$local_bin\" ]; then hook_bin=\"$local_bin\"; else hook_bin=$(unset -f blackhole; command -v blackhole) || { echo \"blackhole: hook stop needs blackhole on PATH or installed in this checkout\" >&2; exit 2; }; fi; [ -s \"$hook_bin\" ] || { echo \"blackhole: hook stop could not run blackhole (empty executable)\" >&2; exit 2; }; hook_status=0; { (exec \"$hook_bin\" hook stop 2>&3) || hook_status=$?; } 3>&2 2>/dev/null; case \"$hook_status\" in 0|2|75) exit \"$hook_status\";; *) echo \"blackhole: hook stop could not run blackhole (exit $hook_status)\" >&2; exit 2;; esac"
+          }
+        ]
+      }
+    ]
+  }
+}
