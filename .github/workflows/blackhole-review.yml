@@ -1,0 +1,13 @@
+name: blackhole review
+
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+jobs:
+  relay:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: "true"
